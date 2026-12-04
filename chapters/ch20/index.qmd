@@ -859,7 +859,8 @@ Below we add points to emphasize the max AUC on each curve:
 ```{r}
 (gg.neighbors.point <- gg.neighbors.line+
   geom_point(aes(
-    neighbors, AUC, fill=status, color=set, size=set),
+    neighbors, AUC, fill=status, color=set, size=set,
+    key=paste(set, neighbors)),
     shape=21,
     showSelected="task_it",
     data=details_long)+
