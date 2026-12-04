@@ -843,6 +843,7 @@ Below we plot the subtrain and validation AUC as a function of the number of nei
 
 ```{r}
 (gg.neighbors.line <- ggplot()+
+   scale_y_continuous("Area Under the ROC Curve (AUC)")+
    facet_grid(task_id ~ fold, scales="free")+
    geom_line(aes(
      neighbors, AUC,
@@ -879,8 +880,7 @@ Below we add a vertical line to indicate the selected number of neighbors:
     xintercept=neighbors),
     size=1,
     showSelected="task_it",
-    data=best_dt)+
-  scale_y_continuous("Area Under the ROC Curve (AUC)"))
+    data=best_dt))
 ```
 
 Above we have used
@@ -900,8 +900,8 @@ animint(
   testAUC=gg.auc+
     ggtitle("Select data set and cross-validation split"),
   knnDetails=gg.neighbors+
-    facet_null()+
     ggtitle("Nearest neighbors model selection")+
+    facet_null()+
     theme_animint(update_axes="y", last_in_row=TRUE))
 ```
 
