@@ -896,8 +896,8 @@ Above we have used
 
 We can see how the AUC was selected for each task and iteration.
 
-* Three data sets (`sonar`, `spam`, `vowel`) have a clear max at an intermediate number of neighbors, which avoids both over- and under-fitting. For `vowel` iteration 2, max AUC occurs at the extreme value of 1 neighbor, which is the smallest hyper-parameter in our search. Ordinarily this would suggest to enlarging the search space, in hopes that an even smaller hyper-parameter may give even better validation AUC. However, there is no smaller value of neighbors than 1, so there is no possibility of underfitting with the number of neighbors hyper-parameter.
-* Two data sets (`waveform`, `zip`) have max AUC at the largest number of neighbors (40), which suggests overfitting. These data suggest that an even larger AUC may be obtained by increasing the number of neighbors past 40, until we see a clear decrease of the AUC values.
+* Three data sets (`sonar`, `spam`, `vowel`) have a clear max at an intermediate number of neighbors, which avoids both over- and under-fitting.
+* Two data sets (`waveform`, `zip`) have max AUC at the largest number of neighbors (40), which suggests overfitting. But since validation AUC is at its max value of 1, we know that better AUC will not be obtained by increasing the number of neighbors past 40.
 
 Below we make an interactive version of the same plot.
 
