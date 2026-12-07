@@ -140,7 +140,9 @@ learner.list$knn <- mlr3tuning::auto_tuner(
   learner = knn_learner,
   tuner = mlr3tuning::tnr("grid_search"),
   resampling = kfoldcv,
-  measure = mlr3::msr("classif.auc", minimize = FALSE))
+  measure = mlr3::msr("classif.auc", minimize = FALSE),
+  callbacks = mlr3::clbk("mlr3tuning.measures", measures = mlr3::msr(
+    "classif.auc", predict_sets = "train", id = "train.auc")))
 ```
 
 Next, we will define two learners that use `library(torch)`.
