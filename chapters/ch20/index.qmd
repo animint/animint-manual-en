@@ -900,9 +900,9 @@ We can see how the AUC was selected for each task and iteration.
   * In general, when the best validation score happens for an intermediate number of neighbors, this suggests a good fit, which avoids both overfitting (for smaller numbers of neighbors) and underfitting (for larger numbers of neighbors).
   * The only exception is `vowel` iteration 1, for which the max validation AUC occurs at 1 neighbor. We see that subtrain max AUC occurs at 1 neighbor as well, which may suggest overfitting. However, since 1 is the smallest number of neighbors, this can not be an example of overfitting. Only underfitting is evident in this case, for larger numbers of neighbors.
 * Two data sets (`waveform`, `zip`) have max AUC at the largest number of neighbors (40).
-  * In general, when the best validation score happens for the largest number of neighbors, this suggests overfitting: increasing the number of neighbors may yield better predictions.
+  * In general, when the best validation score happens for the largest number of neighbors, this could suggest overfitting. We should ask the question, could increasing the number of neighbors yield better predictions?
   * For `zip`, validation AUC is at its max value of 1, so this can not be overfitting (better AUC values will not be obtained by increasing the number of neighbors past 40).
-  * For `waveform` iteration 2, best validation AUC happens at the largest number of neighbors, which suggests overfitting (better AUC values may be obtained by increasing the number of neighbors past 40).
+  * For `waveform` iteration 2, best validation AUC (smaller than 1) happens at the largest number of neighbors. This suggests overfitting: better AUC values may be obtained by increasing the number of neighbors past 40.
 
 Below we make an interactive version of the same plot.
 
